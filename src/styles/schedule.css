@@ -1,0 +1,52 @@
+.schedule-track {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-width: 740px;
+  gap: 4px;
+}
+.schedule-day {
+  padding: 7px;
+  min-height: 106px;
+  background: var(--canvas);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.schedule-day strong {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 5px 7px;
+  border-radius: 20px;
+}
+.schedule-day [aria-current="date"] {
+  background: var(--lime);
+}
+.schedule-day .event {
+  margin-bottom: 5px;
+  padding: 6px;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.schedule-day .event[data-status="CANCELLED"] {
+  background: var(--line);
+  text-decoration: line-through;
+  border-color: var(--muted);
+}
+.schedule-day .event[data-status="COMPLETED"] {
+  background: var(--lav);
+  border-color: var(--ink);
+}
+.schedule-record {
+  flex: 1 1 205px;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.schedule-record strong {
+  font-size: 17px;
+}

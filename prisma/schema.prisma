@@ -1,0 +1,275 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String       @id @default(uuid()) @db.Uuid
+  name          String
+  email         String       @unique
+  emailVerified Boolean      @default(false)
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
+  memberships   Membership[]
+  createdAt     DateTime     @default(now()) @db.Timestamptz
+  updatedAt     DateTime     @updatedAt @db.Timestamptz
+}
+
+model Account {
+  id                    String    @id @default(uuid()) @db.Uuid
+  accountId             String
+  providerId            String
+  userId                String    @db.Uuid
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime? @db.Timestamptz
+  refreshTokenExpiresAt DateTime? @db.Timestamptz
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @db.Timestamptz
+  updatedAt             DateTime  @updatedAt @db.Timestamptz
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(uuid()) @db.Uuid
+  token        String   @unique
+  userId       String   @db.Uuid
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  membershipId String?  @db.Uuid
+  expiresAt    DateTime @db.Timestamptz
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime @default(now()) @db.Timestamptz
+  updatedAt    DateTime @updatedAt @db.Timestamptz
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(uuid()) @db.Uuid
+  identifier String
+  value      String
+  expiresAt  DateTime @db.Timestamptz
+  createdAt  DateTime @default(now()) @db.Timestamptz
+  updatedAt  DateTime @updatedAt @db.Timestamptz
+
+  @@index([identifier])
+}
+
+model Agency {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String
+  timeZone    String
+  currency    String       @default("USD")
+  isDemo      Boolean      @default(false)
+  memberships Membership[]
+  createdAt   DateTime     @default(now()) @db.Timestamptz
+  updatedAt   DateTime     @updatedAt @db.Timestamptz
+}
+
+model Membership {
+  id           String        @id @default(uuid()) @db.Uuid
+  agencyId     String        @db.Uuid
+  agency       Agency        @relation(fields: [agencyId], references: [id])
+  userId       String?       @db.Uuid
+  user         User?         @relation(fields: [userId], references: [id])
+  email        String
+  status       String        @default("INVITED")
+  role         String        @default("EMPLOYEE")
+  grants       Json          @default("{}")
+  inviteDigest String?       @unique
+  expiresAt    DateTime?     @db.Timestamptz
+  leads        Lead[]
+  clients      Client[]
+  activities   Activity[]
+  appointments Appointment[]
+  tasks        Task[]
+  audits       AuditEvent[]
+  createdAt    DateTime      @default(now()) @db.Timestamptz
+  updatedAt    DateTime      @updatedAt @db.Timestamptz
+
+  @@unique([agencyId, id])
+  @@unique([agencyId, userId])
+  @@unique([agencyId, email])
+  @@index([agencyId, status, role])
+  @@index([userId])
+}
+
+model Lead {
+  id        String     @id @default(uuid()) @db.Uuid
+  agencyId  String     @db.Uuid
+  createdAt DateTime   @default(now()) @db.Timestamptz
+  updatedAt DateTime   @updatedAt @db.Timestamptz
+  deletedAt DateTime?  @db.Timestamptz
+  ownerId   String     @db.Uuid
+  owner     Membership @relation(fields: [agencyId, ownerId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  appointments Appointment[]
+  tasks        Task[]
+  activities   Activity[]
+  clientId     String?       @db.Uuid
+  client       Client?       @relation(fields: [agencyId, clientId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+  company      String
+  service      String
+  source       String
+  email        String?
+  stage        String        @default("NEW")
+  valueMinor   Int
+  lostReason   String?
+  wonAt        DateTime?     @db.Timestamptz
+
+  @@unique([agencyId, clientId])
+  @@unique([agencyId, id])
+  @@index([agencyId, ownerId])
+  @@index([agencyId, clientId])
+  @@index([agencyId, ownerId, stage])
+  @@index([agencyId, wonAt])
+  @@index([agencyId, createdAt])
+}
+
+model Client {
+  id        String     @id @default(uuid()) @db.Uuid
+  agencyId  String     @db.Uuid
+  createdAt DateTime   @default(now()) @db.Timestamptz
+  updatedAt DateTime   @updatedAt @db.Timestamptz
+  deletedAt DateTime?  @db.Timestamptz
+  ownerId   String     @db.Uuid
+  owner     Membership @relation(fields: [agencyId, ownerId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  appointments Appointment[]
+  tasks        Task[]
+  activities   Activity[]
+
+  name     String
+  service  String?
+  lead     Lead?
+  contacts Contact[]
+
+  @@unique([agencyId, id])
+  @@index([agencyId, ownerId])
+  @@index([agencyId, name])
+  @@index([agencyId, createdAt])
+}
+
+model Contact {
+  id        String    @id @default(uuid()) @db.Uuid
+  agencyId  String    @db.Uuid
+  createdAt DateTime  @default(now()) @db.Timestamptz
+  updatedAt DateTime  @updatedAt @db.Timestamptz
+  deletedAt DateTime? @db.Timestamptz
+
+  clientId String  @db.Uuid
+  client   Client  @relation(fields: [agencyId, clientId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+  name     String
+  email    String?
+  phone    String?
+
+  @@unique([agencyId, id])
+  @@index([agencyId, clientId])
+  @@index([agencyId, createdAt])
+}
+
+model Appointment {
+  id          String     @id @default(uuid()) @db.Uuid
+  agencyId    String     @db.Uuid
+  createdAt   DateTime   @default(now()) @db.Timestamptz
+  updatedAt   DateTime   @updatedAt @db.Timestamptz
+  deletedAt   DateTime?  @db.Timestamptz
+  organizerId String     @db.Uuid
+  organizer   Membership @relation(fields: [agencyId, organizerId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+  leadId      String?    @db.Uuid
+  lead        Lead?      @relation(fields: [agencyId, leadId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+  clientId    String?    @db.Uuid
+  client      Client?    @relation(fields: [agencyId, clientId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  title    String
+  startsAt DateTime @db.Timestamptz
+  endsAt   DateTime @db.Timestamptz
+  status   String   @default("SCHEDULED")
+
+  @@unique([agencyId, id])
+  @@index([agencyId, organizerId])
+  @@index([agencyId, leadId])
+  @@index([agencyId, clientId])
+  @@index([agencyId, status, startsAt])
+  @@index([agencyId, organizerId, startsAt])
+  @@index([agencyId, createdAt])
+}
+
+model Task {
+  id         String     @id @default(uuid()) @db.Uuid
+  agencyId   String     @db.Uuid
+  createdAt  DateTime   @default(now()) @db.Timestamptz
+  updatedAt  DateTime   @updatedAt @db.Timestamptz
+  deletedAt  DateTime?  @db.Timestamptz
+  assigneeId String     @db.Uuid
+  assignee   Membership @relation(fields: [agencyId, assigneeId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+  leadId     String?    @db.Uuid
+  lead       Lead?      @relation(fields: [agencyId, leadId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+  clientId   String?    @db.Uuid
+  client     Client?    @relation(fields: [agencyId, clientId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  title       String
+  priority    String    @default("MEDIUM")
+  status      String    @default("TODO")
+  dueAt       DateTime? @db.Timestamptz
+  completedAt DateTime? @db.Timestamptz
+
+  @@unique([agencyId, id])
+  @@index([agencyId, assigneeId])
+  @@index([agencyId, leadId])
+  @@index([agencyId, clientId])
+  @@index([agencyId, assigneeId, status, dueAt])
+  @@index([agencyId, createdAt])
+}
+
+model Activity {
+  id        String   @id @default(uuid()) @db.Uuid
+  agencyId  String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  actorId  String     @db.Uuid
+  actor    Membership @relation(fields: [agencyId, actorId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+  leadId   String?    @db.Uuid
+  lead     Lead?      @relation(fields: [agencyId, leadId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+  clientId String?    @db.Uuid
+  client   Client?    @relation(fields: [agencyId, clientId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  kind String
+  text String
+
+  @@unique([agencyId, id])
+  @@index([agencyId, actorId])
+  @@index([agencyId, leadId])
+  @@index([agencyId, clientId])
+  @@index([agencyId, createdAt])
+}
+
+model AuditEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  agencyId  String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  actorId String     @db.Uuid
+  actor   Membership @relation(fields: [agencyId, actorId], references: [agencyId, id], onDelete: Restrict, onUpdate: Restrict)
+
+  action     String
+  targetType String
+  targetId   String @db.Uuid
+  requestId  String
+  summary    String
+
+  @@unique([agencyId, id])
+  @@index([agencyId, actorId])
+  @@index([agencyId, targetType, targetId])
+  @@index([agencyId, createdAt])
+}

@@ -1,0 +1,36 @@
+.pipeline-board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 14px;
+  scroll-snap-type: x proximity;
+}
+.pipeline-lane {
+  padding: 12px;
+  border-radius: var(--radius);
+  background: #eaece5;
+  scroll-snap-align: start;
+  gap: 12px;
+}
+.pipeline-tile {
+  padding: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.pipeline-tile:hover {
+  border-color: var(--ink);
+}
+.pipeline-tile .row {
+  font-size: 14px;
+}
+.pipeline-details {
+  overflow-wrap: anywhere;
+}
+.pipeline-details li p {
+  white-space: pre-wrap;
+}

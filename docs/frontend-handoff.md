@@ -14,3 +14,7 @@ This handoff describes the optional database mode. See [sample mode](sample-mode
 ## Verification and QA handoff
 
 Scoped and full ESLint, TypeScript and production build passed. Node API tests passed against a migrated PostgreSQL test database. The first Chrome workflow verified login, all seven routes, lead conversion, reload and employee settings denial, then caught a hydration discrepancy. Rerun tests/ui.test.mjs through npm run test:database after rebuilding. Verify browser errors, access changes, task reopen, meetings, layout widths and confirmation focus. Record final results in release-checklist.md. No external message delivery, billing, calendar sync or live push. Use demo accounts only for demonstrations.
+
+## iPhone symbol rendering
+
+Added Unicode text presentation selectors in src/features/overview.tsx and clientos-ui-preview.html to keep arrows and icons monochrome. TypeScript, scoped ESLint and symbol checks passed. Verify on iPhone Safari after deployment.

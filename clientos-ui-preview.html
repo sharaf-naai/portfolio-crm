@@ -12,7 +12,7 @@
 <body>
 <div class="shell">
 <aside class="side" id="sidebar">
-<div class="brand"><span class="mark">✳</span>Client<span style="margin-left:-9px;color:var(--lime)">OS</span></div>
+<div class="brand"><span class="mark">✳︎</span>Client<span style="margin-left:-9px;color:var(--lime)">OS</span></div>
 <div class="workspace"><span class="initial">F.</span><div><b>Forma Studio</b><br><small>Agency workspace</small></div></div>
 <div class="section">Workspace</div>
 <nav class="nav" aria-label="Workspace">
@@ -20,10 +20,10 @@
 <button data-page="leads"><span class="ico">◈</span> Leads</button>
 <button data-page="clients"><span class="ico">◎</span> Clients</button>
 <button data-page="calendar"><span class="ico">▣</span> Calendar</button>
-<button data-page="tasks"><span class="ico">☑</span> Tasks</button>
+<button data-page="tasks"><span class="ico">☑︎</span> Tasks</button>
 <button data-page="reports"><span class="ico">▥</span> Reports</button>
 </nav>
-<div class="section">Manage</div><nav class="nav" aria-label="Management"><button data-page="admin" id="adminNav"><span class="ico">⚙</span> Team & access</button></nav>
+<div class="section">Manage</div><nav class="nav" aria-label="Management"><button data-page="admin" id="adminNav"><span class="ico">⚙︎</span> Team & access</button></nav>
 <div class="side-bottom">
 <label for="role" class="section">Demo role</label><select class="role" id="role"><option value="admin">Administrator</option><option value="employee">Employee</option></select>
 <div class="profile"><span class="avatar">S</span><div><b>Sharaf</b><br><small id="roleText">Administrator</small></div></div>
@@ -35,15 +35,15 @@
 <section class="screen active" id="dashboard">
 <div class="page-head"><div><h1>Good to see you, Sharaf.</h1><p>Here’s what’s happening across your agency today.</p></div><span class="date" id="today"></span></div>
 <div class="bento">
-<div class="card feature"><div><div class="label" style="color:#38431a">YOUR DAY</div><h2 id="heroText">Make space for good work.</h2><p>Stay ahead of upcoming meetings and deadlines.</p></div><button class="btn sm" data-jump="calendar">View agenda ↗</button><div class="orbit" aria-hidden="true"></div></div>
+<div class="card feature"><div><div class="label" style="color:#38431a">YOUR DAY</div><h2 id="heroText">Make space for good work.</h2><p>Stay ahead of upcoming meetings and deadlines.</p></div><button class="btn sm" data-jump="calendar">View agenda ↗︎</button><div class="orbit" aria-hidden="true"></div></div>
 <div class="card stat"><div class="stat-icon">◈</div><div><span class="label">Open leads</span><strong id="openCount">0</strong></div><div class="stat-foot"><span id="qualCount">0 qualified</span> In pipeline</div></div>
 <div class="card stat"><div class="stat-icon">◎</div><div><span class="label">Active clients</span><strong id="clientCount">0</strong></div><div class="stat-foot"><span id="wonCount">0 won</span> Lead conversions</div></div>
 <div class="card stat"><div class="stat-icon">▣</div><div><span class="label">Upcoming meetings</span><strong id="meetingCount">0</strong></div><div class="stat-foot"><span id="todayCount">0 today</span> Scheduled</div></div></div>
 <div class="mid">
-<section class="card"><div class="card-head"><div><h2>Sales pipeline</h2><p>Current leads by stage</p></div><button class="btn sm light" data-jump="leads">View leads ↗</button></div><div class="chart-top"><div><span class="label">Open opportunity value</span><div class="big" id="pipelineValue">$0</div></div></div><div class="chart" id="pipelineChart" aria-label="Number of leads by stage"></div></section>
+<section class="card"><div class="card-head"><div><h2>Sales pipeline</h2><p>Current leads by stage</p></div><button class="btn sm light" data-jump="leads">View leads ↗︎</button></div><div class="chart-top"><div><span class="label">Open opportunity value</span><div class="big" id="pipelineValue">$0</div></div></div><div class="chart" id="pipelineChart" aria-label="Number of leads by stage"></div></section>
 <section class="card"><div class="card-head"><div><h2>On your agenda</h2><p>Your next scheduled meetings</p></div><button class="btn sm light" data-create="meeting" aria-label="Add meeting">＋</button></div><div id="agenda"></div></section></div>
-<div class="bottom"><section class="card"><div class="card-head"><div><h2>Recent leads</h2><p>Keep conversations moving</p></div><button class="btn sm light" data-jump="leads">View all ↗</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Company</th><th>Stage</th><th>Value</th></tr></thead><tbody id="recentLeads"></tbody></table></div></section>
-<section class="card team-card"><div class="card-head"><div><h2>Team focus</h2><p id="taskStatus"></p></div><button class="btn sm" data-jump="tasks">Tasks ↗</button></div><div class="progress"><div id="progressBar"></div></div><div id="focusTasks"></div></section></div>
+<div class="bottom"><section class="card"><div class="card-head"><div><h2>Recent leads</h2><p>Keep conversations moving</p></div><button class="btn sm light" data-jump="leads">View all ↗︎</button></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Company</th><th>Stage</th><th>Value</th></tr></thead><tbody id="recentLeads"></tbody></table></div></section>
+<section class="card team-card"><div class="card-head"><div><h2>Team focus</h2><p id="taskStatus"></p></div><button class="btn sm" data-jump="tasks">Tasks ↗︎</button></div><div class="progress"><div id="progressBar"></div></div><div id="focusTasks"></div></section></div>
 </section>
 <section class="screen" id="leads"><div class="page-head"><div><h1>Lead pipeline</h1><p>Track every opportunity, from first hello to signed deal.</p></div><button class="btn lime" data-create="lead">＋ New lead</button></div><div class="toolbar"><select id="stageFilter" class="select" aria-label="Filter stage"><option value="All">All stages</option></select><select id="ownerFilter" class="select" aria-label="Filter owner"><option value="All">All owners</option><option>Sharaf</option><option>Maya</option><option>Jonas</option></select><button class="btn light sm" id="viewToggle">Table view</button></div><div id="board" class="board"></div><div id="leadTable" class="card table-wrap" hidden></div></section>
 <section class="screen" id="clients"><div class="page-head"><div><h1>Clients</h1><p>All the brands and people that trust your agency.</p></div><button class="btn lime" data-create="client">＋ New client</button></div><div id="clientGrid" class="client-grid"></div></section>

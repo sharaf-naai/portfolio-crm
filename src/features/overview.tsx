@@ -25,7 +25,7 @@ import "@/styles/overview.css";
 function More({ href, children }: { href: string; children: string }) {
   return (
     <Link className="overview-link" href={href}>
-      {children} <span aria-hidden="true">↗</span>
+      {children} <span aria-hidden="true">↗︎</span>
     </Link>
   );
 }
@@ -173,7 +173,7 @@ function Results({ data, month }: { data: DashboardDTO; month: string }) {
                 : `${upcomingMeetings} upcoming meeting${upcomingMeetings === 1 ? "" : "s"}`}
             </h2>
             <Link className="btn dark" href="/calendar">
-              Open calendar <span aria-hidden="true">↗</span>
+              Open calendar <span aria-hidden="true">↗︎</span>
             </Link>
           </Card>
         )}

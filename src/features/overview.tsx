@@ -346,6 +346,7 @@ function Results({ data, month }: { data: DashboardDTO; month: string }) {
 export function Overview({ reports = false }: { reports?: boolean }) {
   const {
     name,
+    preview,
     grants,
     agency: { timeZone },
   } = useViewer();
@@ -435,6 +436,14 @@ export function Overview({ reports = false }: { reports?: boolean }) {
         <Skeleton />
       ) : (
         <Results data={data} month={month} />
+      )}
+      {preview && !reports && (
+        <p className="muted">
+          Sample workspace ·{" "}
+          <a className="overview-link" href="https://www.sharafnaai.dev/projects/clientos">
+            ClientOS case study by Sharaf Naai
+          </a>
+        </p>
       )}
     </div>
   );

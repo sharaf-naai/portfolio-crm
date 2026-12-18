@@ -9,3 +9,7 @@ The mode switch in src/server/mode.ts, session.ts, app layouts, core.ts and auth
 ## Verification
 
 Lint, TypeScript and the Next.js production build passed. The Chrome test in tests/preview.mjs passed against the running local dev server via npm run dev -- --test. It checks entry, login and join redirects, all seven workspace pages, conversion and task persistence after reload, meeting creation and cancellation, dashboard refresh, zero UI API requests, no uncaught browser errors and a disabled /api/me. The original database suite was intentionally left off. Before returning to the optional backend, follow README and rerun npm run test:database. No Git metadata was available for a tracked diff.
+
+## Dashboard case study
+
+The sample dashboard links to [Sharaf Naai’s ClientOS case study](https://www.sharafnaai.dev/projects/clientos). The link in `src/features/overview.tsx` uses the preview flag and excludes reports. It sends no workspace data. The production build, lint and local Chrome link checks at 360, 768 and 1440 pixels passed. Database mode was not exercised. Check the preview condition when changing workspace navigation.
